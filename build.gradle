@@ -1,0 +1,51 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.120'
+    id 'idea'
+    id 'com.vomiter.neoforge-base'
+    id 'com.vomiter.dev-runtime'
+    id 'com.vomiter.langmerge'
+}
+
+vomiterNeoForge {
+    modId = mod_id
+    // 你不需要改 expandTargets，因為 plugin 預設已對齊 META-INF/neoforge.mods.toml
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Mojang ships Java 21 to end users in 1.21.1, so mods should target Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+apply from: 'gradle/neo-forge-runs.gradle'
+
+dependencies {
+    implementation "curse.maven:mobcivics-1432887:7663125"
+}
+
+// Example configuration to allow publishing using the maven-publish plugin
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
+    }
+}
+
+//devRuntime.project(":mobcivics", true)

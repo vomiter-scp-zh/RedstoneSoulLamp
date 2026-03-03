@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "redstonesoullamp:block/redstone_soul_lamp"
+    },
+    "lit=true": {
+      "model": "redstonesoullamp:block/redstone_soul_lamp_on"
+    }
+  }
+}

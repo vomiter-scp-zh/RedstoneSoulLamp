@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "tag": "minecraft:soul_fire_base_blocks"
+    }
+  },
+  "pattern": [
+    "SRS",
+    "RGR",
+    "SRS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "redstonesoullamp:redstone_soul_lamp"
+  }
+}
