@@ -21,7 +21,7 @@ public abstract class BlockPredicate_SoulSpeedGateMixin {
         at = @At("RETURN"),
         cancellable = true
     )
-    private void yourmod$extendSoulSpeedBlocks(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+    private void extendSoulSpeedBlocks(BlockState state, CallbackInfoReturnable<Boolean> cir) {
         // 原本已經 true 就不要動（避免任何副作用）
         if (cir.getReturnValueZ()) return;
 
@@ -40,6 +40,7 @@ public abstract class BlockPredicate_SoulSpeedGateMixin {
         if (!isSoulSpeedBlocks(set)) return;
         if (!state.is(ModBlocks.REDSTONE_SOUL_LAMP.get())) return;
         if(!state.getValue(RedStoneSoulLampBlock.LIT)) return;
+        cir.setReturnValue(true);
 
     }
 

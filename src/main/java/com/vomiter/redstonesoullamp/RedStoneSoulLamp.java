@@ -5,6 +5,8 @@ import com.vomiter.redstonesoullamp.client.ClientModEvents;
 import com.vomiter.redstonesoullamp.common.ModEvents;
 import com.vomiter.redstonesoullamp.common.registry.ModRegistries;
 import com.vomiter.redstonesoullamp.data.ModDataGenerator;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
