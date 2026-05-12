@@ -1,13 +1,14 @@
 package com.vomiter.redstonesoullamp.mixin;
 
 import com.vomiter.redstonesoullamp.Config;
-import com.vomiter.redstonesoullamp.RedStoneSoulLamp;
 import com.vomiter.redstonesoullamp.common.block.RedStoneSoulLampBlock;
 import com.vomiter.redstonesoullamp.common.registry.ModBlocks;
+import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.core.HolderSet;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.ai.sensing.PiglinSpecificSensor;
+import net.minecraft.world.entity.monster.piglin.PiglinAi;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.advancements.critereon.BlockPredicate;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

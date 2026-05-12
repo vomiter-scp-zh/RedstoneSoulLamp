@@ -1,35 +1,34 @@
 package com.vomiter.redstonesoullamp.data.models;
 
-import com.vomiter.mobcivics.Helpers;
 import com.vomiter.redstonesoullamp.RedStoneSoulLamp;
-import com.vomiter.redstonesoullamp.common.registry.ModItems;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import org.jetbrains.annotations.NotNull;
 
-public class ModItemModelProvider extends ItemModelProvider {
+public class ModItemModelProvider extends ModelProvider {
 
-    public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-        super(output, RedStoneSoulLamp.MOD_ID, existingFileHelper);
+    public ModItemModelProvider(PackOutput output) {
+        super(output, RedStoneSoulLamp.MOD_ID);
     }
 
     @Override
-    protected void registerModels() {
-        // ===== Spawn Eggs =====
+    protected void registerModels(@NotNull BlockModelGenerators blockModels, @NotNull ItemModelGenerators itemModels) {
+        // 一般 item/generated，貼圖路徑：
+        // assets/redstonesoullamp/textures/item/<item_id>.png
 
-        // 你如果還有一般物品也可以加：
-        // basicItem(ModItems.SOME_ITEM.get());
+        // 範例：
+        // flatItem(itemModels, ModItems.SOME_ITEM);
+
+        // Spawn egg 通常不需要你手動產 item model。
+        // 如果你有自訂普通物品，再加在這裡。
     }
 
-    @SuppressWarnings("unused")
-    private void simpleGenerated(DeferredHolder<Item, Item> item, String texturePath) {
-        // 需要時可用：item/generated + 自訂貼圖
-        ModelFile parent = new ModelFile.UncheckedModelFile(mcLoc("item/generated"));
-        getBuilder(item.getId().getPath())
-                .parent(parent)
-                .texture("layer0", Helpers.undeadVariantsId( "item/" + texturePath));
+    private static void flatItem(ItemModelGenerators itemModels, DeferredHolder<@NotNull Item, ? extends @NotNull Item> item) {
+        itemModels.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM);
     }
 }

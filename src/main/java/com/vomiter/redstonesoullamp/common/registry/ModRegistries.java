@@ -5,6 +5,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +15,7 @@ public class ModRegistries {
     public static <B> DeferredRegister<B> createRegistry(Registry<B> b){
         return DeferredRegister.create(b, RedStoneSoulLamp.MOD_ID);
     }
-    public static <B> DeferredRegister<B> createRegistry(ResourceKey b){
+    public static <B> DeferredRegister<@NotNull B> createRegistry(ResourceKey b){
         return DeferredRegister.create(b, RedStoneSoulLamp.MOD_ID);
     }
 

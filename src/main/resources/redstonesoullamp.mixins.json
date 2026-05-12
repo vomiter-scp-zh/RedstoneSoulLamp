@@ -4,7 +4,8 @@
   "package": "com.vomiter.redstonesoullamp.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "BlockPredicate_SoulSpeedGateMixin"
+    "BlockPredicate_SoulSpeedGateMixin",
+    "PiglinSpecificSensor_FearMixin"
   ],
   "client": [
   ],

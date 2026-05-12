@@ -1,11 +1,11 @@
 package com.vomiter.redstonesoullamp.data.loot;
 
-import com.vomiter.mobcivics.Helpers;
 import com.vomiter.redstonesoullamp.RedStoneSoulLamp;
 import com.vomiter.redstonesoullamp.common.registry.ModBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -24,7 +24,7 @@ public class ModBlockLootTable implements LootTableSubProvider {
         b.accept(
                 ResourceKey.create(
                         Registries.LOOT_TABLE,
-                        Helpers.id(RedStoneSoulLamp.MOD_ID,  "blocks/" + ModBlocks.REDSTONE_SOUL_LAMP.getId().getPath())
+                        Identifier.fromNamespaceAndPath(RedStoneSoulLamp.MOD_ID,  "blocks/" + ModBlocks.REDSTONE_SOUL_LAMP.getId().getPath())
                 )
                 , LootTable.lootTable().withPool(
                         LootPool.lootPool()
